@@ -1,0 +1,726 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background-color: #1e1f22;
+  color: #f2f3f5;
+  font-family: 'gg sans', 'Pretendard', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1e1f22;
+}
+
+/* ================= 상단 디스코드 채널 바 ================= */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 16px;
+  background-color: #2b2d31;
+  border-bottom: 1px solid #1f2023;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #23a55a;
+  box-shadow: 0 0 0 3px rgba(35, 165, 90, 0.22);
+}
+
+.brand h1 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2f3f5;
+  letter-spacing: -0.01em;
+}
+
+.mode-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(88, 101, 242, 0.2);
+  color: #c9cdfb;
+  border: 1px solid rgba(88, 101, 242, 0.45);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background-color: #1e1f22;
+  padding: 3px 7px;
+  border-radius: 8px;
+  border: 1px solid #26282c;
+}
+
+.control-label {
+  font-size: 11px;
+  color: #949ba4;
+  margin: 0 4px;
+  font-weight: 600;
+}
+
+.grid-times {
+  font-size: 12px;
+  color: #80848e;
+  margin: 0 4px;
+  font-weight: 700;
+}
+
+.btn-preset {
+  background: transparent;
+  color: #b5bac1;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-preset:hover {
+  background-color: #35373c;
+  color: #f2f3f5;
+}
+
+.btn-preset.active {
+  background-color: #5865f2;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #35373c;
+  color: #f2f3f5;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #404249;
+}
+
+/* ================= 워크스페이스 & 격자 셀 ================= */
+.resizable-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.split-row {
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.split-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ================= 디스코드 스테이지 카드 (PaneCard) ================= */
+.pane-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: #313338;
+  border: 2px solid #26282c;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pane-card:hover {
+  border-color: #4e5058;
+}
+
+.pane-card.is-main {
+  border-color: #5865f2;
+  box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.35);
+}
+
+.pane-card.is-audio-solo {
+  border-color: #23a55a;
+  box-shadow: 0 0 0 1px rgba(35, 165, 90, 0.35);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: #2b2d31;
+  border-bottom: 1px solid #232428;
+  flex-shrink: 0;
+  min-height: 38px;
+}
+
+.btn-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: #1e1f22;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease;
+}
+
+.btn-home:hover {
+  background-color: #5865f2;
+}
+
+.pane-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dbdee1;
+  background-color: #1e1f22;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+  flex-shrink: 0;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #da373c;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  animation: livePulse 1.4s infinite ease-in-out;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.url-form {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.url-form input {
+  flex: 1;
+  min-width: 0;
+  background-color: #1e1f22;
+  color: #f2f3f5;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.url-form input::placeholder {
+  color: #80848e;
+}
+
+.url-form input:focus {
+  border-color: #5865f2;
+}
+
+.url-form button {
+  background-color: #383a40;
+  color: #dbdee1;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease;
+}
+
+.url-form button:hover {
+  background-color: #5865f2;
+  color: #ffffff;
+}
+
+.pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.btn-audio {
+  background-color: #383a40;
+  color: #f2f3f5;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.btn-audio.is-muted {
+  background-color: rgba(218, 55, 60, 0.22);
+  color: #f87171;
+}
+
+.btn-audio:hover {
+  background-color: #4752c4;
+}
+
+.btn-solo {
+  background-color: #383a40;
+  color: #dbdee1;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-solo:hover,
+.btn-solo.active {
+  background-color: #23a55a;
+  color: #ffffff;
+}
+
+.btn-focus {
+  background-color: #383a40;
+  color: #dbdee1;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease;
+}
+
+.btn-focus:hover {
+  background-color: #4752c4;
+  color: #ffffff;
+}
+
+.btn-focus.active {
+  background-color: #5865f2;
+  color: #ffffff;
+}
+
+.btn-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: transparent;
+  color: #949ba4;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.btn-close:hover {
+  background-color: #da373c;
+  color: #ffffff;
+}
+
+/* ================= 카드 본문 ================= */
+.pane-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: #313338;
+  overflow: hidden;
+}
+
+.full-scale-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.full-scale-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  border: none;
+  background-color: #ffffff;
+}
+
+.memo-widget {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  background-color: #313338;
+  color: #f2f3f5;
+  border: none;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+}
+
+.memo-widget::placeholder {
+  color: #80848e;
+}
+
+/* ================= 새 탭 런처 ================= */
+.new-tab-launcher {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  gap: 14px;
+  overflow-y: auto;
+  background: radial-gradient(circle at top, #383a40 0%, #313338 70%);
+}
+
+.new-tab-launcher h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2f3f5;
+}
+
+.new-tab-launcher form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+  gap: 6px;
+  background-color: #1e1f22;
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #26282c;
+}
+
+.new-tab-launcher form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #f2f3f5;
+  border: none;
+  font-size: 12px;
+  outline: none;
+}
+
+.new-tab-launcher form button {
+  background-color: #5865f2;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.launcher-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.launcher-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 92px;
+  height: 74px;
+  padding: 8px;
+  background-color: #2b2d31;
+  color: #dbdee1;
+  border: 1px solid #232428;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.launcher-grid button:hover {
+  background-color: #383a40;
+  border-color: #5865f2;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.launcher-grid img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* ================= 집중 모드 (유튜브 비디오 GPU 렌더링 충돌 없는 네이티브 사이드바) ================= */
+.focus-live-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 334px 10px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 10px;
+  background-color: #1e1f22;
+}
+
+.focus-sidebar-backdrop {
+  position: fixed;
+  top: 52px;
+  right: 10px;
+  bottom: 10px;
+  width: 314px;
+  background-color: #2b2d31;
+  border: 1px solid #232428;
+  border-radius: 12px;
+  padding: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.focus-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b5bac1;
+}
+
+.scroll-hint {
+  font-size: 10px;
+  font-weight: 500;
+  color: #80848e;
+}
+
+.focus-live-layout .pane-card.is-main {
+  position: fixed;
+  top: 52px;
+  left: 10px;
+  right: 334px;
+  bottom: 10px;
+  z-index: 2;
+}
+
+.focus-live-layout .pane-card.is-thumbnail {
+  position: relative;
+  left: calc(100% + 18px);
+  width: 298px;
+  height: 205px;
+  min-height: 205px;
+  flex-shrink: 0;
+  z-index: 2;
+  margin-top: 24px;
+}
+
+.focus-live-layout .pane-card.is-thumbnail ~ .pane-card.is-thumbnail {
+  margin-top: 0;
+}
+
+.click-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 31, 34, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+
+.pane-card.is-thumbnail:hover .click-overlay {
+  opacity: 1;
+}
+
+.overlay-badge {
+  background-color: #5865f2;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.focus-live-layout::-webkit-scrollbar {
+  width: 6px;
+}
+
+.focus-live-layout::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.focus-live-layout::-webkit-scrollbar-thumb {
+  background: #4e5058;
+  border-radius: 999px;
+}
+
+.focus-live-layout::-webkit-scrollbar-thumb:hover {
+  background: #5865f2;
+}
+
+/* ================= 경계선 드래그 리사이저 ================= */
+.resizer-col {
+  width: 8px;
+  cursor: col-resize;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resizer-col::after {
+  content: '';
+  width: 2px;
+  height: 36px;
+  border-radius: 2px;
+  background-color: #35373c;
+  transition: all 0.15s ease;
+}
+
+.resizer-col:hover::after,
+.resizer-col.active::after {
+  background-color: #5865f2;
+  height: 100%;
+  width: 3px;
+}
+
+.resizer-row {
+  height: 8px;
+  cursor: row-resize;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resizer-row::after {
+  content: '';
+  height: 2px;
+  width: 36px;
+  border-radius: 2px;
+  background-color: #35373c;
+  transition: all 0.15s ease;
+}
+
+.resizer-row:hover::after,
+.resizer-row.active::after {
+  background-color: #5865f2;
+  width: 100%;
+  height: 3px;
+}
+
+.app-container.is-resizing {
+  user-select: none;
+}
+
+.app-container.is-resizing iframe {
+  pointer-events: none;
+}
